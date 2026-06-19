@@ -1,5 +1,6 @@
 import allstateLogo from '../assets/logos/Allstate.png'
 import cliqueLogo from '../assets/logos/Clique.png'
+import handshakeLogo from '../assets/logos/Handshake.png'
 import hatsAndLaddersLogo from '../assets/logos/Hats and Ladders.png'
 import lavnerEducationLogo from '../assets/logos/Lavner Education.png'
 import novuDesignsLogo from '../assets/logos/Novu Designs.png'
@@ -142,31 +143,31 @@ export const siteContent = {
       'AI-driven systems, and scalable solutions across production and personal projects.',
     items: [
       {
-        period: 'Queens, NY | May 2025 - September 2025',
-        role: 'Software Engineer Intern',
-        company: 'Ubiq',
-        logo: ubiqLogo,
+        period: 'Remote | May 2026 - Present',
+        role: 'AI Trainer – Software Engineering / Coding Domain',
+        company: 'Handshake AI Fellowship',
+        logo: handshakeLogo,
         logoStyle: {
           maxWidth: '132px',
           maxHeight: '54px',
         },
-        logoOffsetX: 20,
+        logoOffsetX: 50,
         logoOffsetY: 90,
-        logoScale: 1.7,
+        logoScale: 3,
         description:
-          "Contributed to production iOS development at Ubiq, an immersive spatial social media platform, by building a core video export pipeline for spatial stories used by 3,000+ users.",
+          'Evaluated frontier large language model responses for multi-turn software engineering and coding tasks, producing high-quality human feedback to improve AI coding assistants.',
         bulletPoints: [
-          'Worked in a small engineering team of three developers, including the Head Developer, on production-level iOS features.',
-          'Built a full video export system from scratch using SwiftUI, AVFoundation, and iOS media frameworks.',
-          'Wrote 600+ lines of production Swift code covering export UI, media rendering, encoding logic, progress states, and share-ready output.',
-          'Solved media pipeline challenges including timing synchronization, video layer ordering, animation rendering issues, and large-file edge cases.',
-          'Delivered a core feature that enabled cross-platform sharing of user-generated spatial stories and improved the overall product experience.',
+          'Evaluated and scored LLM responses on software engineering prompts, judging quality, helpfulness, technical clarity, and communication.',
+          'Applied a structured rubric to rate model completions on a 1–7 scale across helpfulness, response structure, tone, and user collaboration.',
+          'Authored detailed written rationales for each score and performed preference comparisons across candidate responses to the same coding prompt.',
+          'Maintained scoring consistency and high inter-rater agreement, passing a rigorous calibration screening before contributing to production data.',
+          'Generated human-feedback data used to improve the reasoning, code quality, and overall response quality of AI-assisted developer tools.',
         ],
-        highlights: ['SwiftUI', 'AVFoundation', 'iOS Media Pipelines'],
+        highlights: ['LLM Evaluation', 'Technical Feedback', 'AI Quality Assurance'],
       },
       {
-        period: 'Queens, NY | December 2024 - May 2025',
-        role: 'Product Management Intern',
+        period: 'Queens, NY | May 2025 - September 2025',
+        role: 'Software Engineer Intern',
         company: 'Ubiq',
         logo: ubiqLogo,
         logoStyle: {
@@ -195,7 +196,7 @@ export const siteContent = {
           maxWidth: '138px',
           maxHeight: '42px',
         },
-        logoOffsetX: 60,
+        logoOffsetX: 50,
         logoOffsetY: 90,
         logoScale: 3.5,
         description:
