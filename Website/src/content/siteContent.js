@@ -18,20 +18,11 @@ export const siteContent = {
       'Using my Bachelors in Computer Science and my experience ranging from embedded systems to software development, I aspire to be change the world needs.',
   },
   portfolio: {
-    kicker: '',
     title: 'Projects',
-    description:
-      'A collection of projects focused on building real-world systems, ' +
-      'from interactive 3D applications to AI tools and self-hosted infrastructure.',
-    metrics: [
-      { value: '', label: '' },
-      { value: '', label: '' },
-    ],
     projects: [
       {
         number: '01',
         title: 'Resume Intent Classification System',
-        category: 'Software',
         description:
           'K.A.I.R.O. V1.0 is a lightweight neural network resume assistant that classifies natural language questions and routes them to structured answers about experience, projects, and technical skills.',
         bulletPoints: [
@@ -40,28 +31,25 @@ export const siteContent = {
           'Structured the dataset around recruiter-style prompts covering internships, projects, skills, education, and portfolio work.',
           'Kept the architecture lightweight so the model can be retrained quickly as new experience and projects are added.',
         ],
-        stack: ['Python', 'PyTorch', 'NLTK', 'NLP'],
         media: [],
       },
       {
         number: '02',
         title: 'Hybrid Multi-Model AI Orchestrator',
-        category: 'Software',
+        titleLines: ['Hybrid', 'Multi-Model', 'AI Orchestrator'],
         description:
           'K.A.I.R.O. V2.1 is a hybrid AI assistant that routes tasks across local and cloud-based models for contextual conversations, automation, web search, and data retrieval.',
         bulletPoints: [
-          'Combined Python, Gemini API, Ollama, and local LLMs into a single hybrid inference workflow.',
+          'Combined Python, Codex, Gemini API, and local LLMs using Ollama into a single hybrid inference workflow.',
           'Implemented task classification, model routing, response aggregation, and context-aware conversation handling.',
           'Routed requests based on task complexity, privacy needs, and execution requirements.',
           'Showcases practical AI engineering across orchestration, API integration, and multi-model workflows.',
         ],
-        stack: ['Python', 'Gemini API', 'Ollama', 'Local LLMs'],
         media: [],
       },
       {
         number: '03',
         title: 'Interactive 3D Portfolio Platform',
-        category: 'Software',
         description:
           'A browser-based 3D portfolio experience that presents projects, experience, and technical depth through real-time rendering, layered motion, and immersive navigation.',
         bulletPoints: [
@@ -71,13 +59,11 @@ export const siteContent = {
           'Optimized rendering performance so multiple 3D sections remain smooth and responsive.',
           'Reframes a standard portfolio into a more product-like and memorable presentation experience.',
         ],
-        stack: ['React', 'Three.js', 'React Three Fiber', 'JavaScript', 'CSS'],
         media: [],
       },
       {
         number: '04',
         title: 'Community Feedback Intelligence Engine',
-        category: 'Software',
         description:
           "An internal AI analysis tool built for Ubiq to monitor Discord activity, surface product feedback trends, identify recurring bugs, and connect community engagement with platform usage.",
         bulletPoints: [
@@ -86,13 +72,12 @@ export const siteContent = {
           'Generated ranked activity views for Discord participation, top platform users, and correlation between community engagement and app usage.',
           'Turned raw community conversation into structured product insight that was easier for the team to review and act on.',
         ],
-        stack: ['Python', 'Gemini API', 'Discord', 'Analytics'],
         media: [],
       },
       {
         number: '05',
         title: 'Self-Hosted Infrastructure Lab',
-        category: 'Systems and Infastructure',
+        titleLines: ['Self-Hosted', 'Infrastructure', 'Lab'],
         description:
           'A self-hosted infrastructure environment for containerized services, storage management, networking, and hands-on systems administration.',
         bulletPoints: [
@@ -102,13 +87,11 @@ export const siteContent = {
           'Covers networking, remote access, storage management, and service uptime in a real home lab environment.',
           'Provided practical experience troubleshooting performance, networking, and data reliability issues.',
         ],
-        stack: ['TrueNAS Scale', 'Linux', 'Docker', 'Networking'],
         media: [],
       },
       {
         number: '06',
         title: 'Embedded Gear Position Detection System',
-        category: 'Embedded Systems',
         description:
           'An embedded automotive system that detects and displays a manual vehicle gear position in real time using custom hardware, sensing logic, and control software.',
         bulletPoints: [
@@ -117,33 +100,26 @@ export const siteContent = {
           'Integrated sensing hardware, control logic, and output behavior into a practical automotive-focused device.',
           'Highlights hands-on experience across embedded programming, hardware integration, signal interpretation, and real-world system design.',
         ],
-        stack: ['C++', 'Custom PCB', 'Hall Sensors', 'Embedded Systems'],
         media: [],
       },
       {
         number: '07',
         title: 'Logic-Complete 2D Platformer',
-        category: 'Game',
         description:
           'A logic-complete 2D platformer featuring core gameplay systems, movement logic, and level progression inspired by classic titles.',
         bulletPoints: [
           'Implemented player movement, collision detection, and progression systems.',
           'Focused on gameplay flow and mechanics inspired by classic platformers.',
         ],
-        stack: ['Java'],
         media: [],
       },
     ],
   },
   experience: {
-    kicker: '',
     title: 'Experience',
-    description:
-      'Hands-on experience building real-world software, ' +
-      'AI-driven systems, and scalable solutions across production and personal projects.',
     items: [
       {
-        period: 'Remote | May 2026 - Present',
+        period: 'Queens, NY | May 2026 - Present',
         role: 'AI Trainer – Software Engineering / Coding Domain',
         company: 'Handshake AI Fellowship',
         logo: handshakeLogo,
@@ -163,7 +139,6 @@ export const siteContent = {
           'Maintained scoring consistency and high inter-rater agreement, passing a rigorous calibration screening before contributing to production data.',
           'Generated human-feedback data used to improve the reasoning, code quality, and overall response quality of AI-assisted developer tools.',
         ],
-        highlights: ['LLM Evaluation', 'Technical Feedback', 'AI Quality Assurance'],
       },
       {
         period: 'Queens, NY | May 2025 - September 2025',
@@ -185,7 +160,6 @@ export const siteContent = {
           'Suggested UI simplifications and product improvements based on feature behavior and user friction points.',
           'Collaborated with engineers, designers, and product leadership on feature planning, bug triage, and refinement.',
         ],
-        highlights: ['Product Thinking', 'User Research', 'UI/UX'],
       },
       {
         period: 'Queens, NY | January 2025 - June 2025',
@@ -208,7 +182,6 @@ export const siteContent = {
           'Improved data access, workflow efficiency, and communication across connected business systems.',
           'Supported digital strategy initiatives through practical automation and AI-driven process improvement.',
         ],
-        highlights: ['Python', 'Automation', 'AI Workflows'],
       },
       {
         period: 'Queens, NY | August 2024 - December 2024',
@@ -231,7 +204,6 @@ export const siteContent = {
           'Maintained database accuracy and improved consistency across business listing datasets.',
           'Collaborated with internal teams to improve data workflows and operational efficiency.',
         ],
-        highlights: ['NLP', 'LLMs', 'Workflow Automation'],
       },
       {
         period: 'Garden City, NY | June 2024 - August 2024',
@@ -253,7 +225,6 @@ export const siteContent = {
           'Provided real-time troubleshooting for hardware and software issues.',
           'Maintained smooth class operations through hands-on instruction.',
         ],
-        highlights: ['Teaching', 'Robotics', '3D Modeling'],
       },
       {
         period: 'Queens, NY | September 2022 - Present',
@@ -274,7 +245,6 @@ export const siteContent = {
           'Work directly with clients to define project requirements, scope, and execution plans.',
           'Contribute to business growth through outreach, branding strategy, and project coordination.',
         ],
-        highlights: ['Marketing', 'Client Strategy', 'Brand Growth'],
       },
       {
         period: 'Queens, NY | June 2022 - Present',
@@ -295,7 +265,6 @@ export const siteContent = {
           'Worked with 6 partners to maintain service quality and deliver consistent execution.',
           'Developed hands-on experience in entrepreneurship, operations management, and customer relationship handling.',
         ],
-        highlights: ['Operations', 'Leadership', 'Customer Service'],
       },
       {
         period: 'Queens, NY | November 2021 - August 2022',
@@ -316,7 +285,6 @@ export const siteContent = {
           'Adapted communication style to serve a diverse customer base.',
           'Collaborated with 20+ team members and multiple managers.',
         ],
-        highlights: ['Customer Support', 'Teamwork', 'Adaptability'],
       },
       {
         period: 'New Hyde Park, NY | September 2020 - March 2021',
@@ -337,7 +305,6 @@ export const siteContent = {
           'Developed strong communication and teamwork skills.',
           'Worked with team members to maintain efficient store operations.',
         ],
-        highlights: ['Communication', 'Retail', 'Team Operations'],
       },
       {
         period: 'Queens, NY | July 2020 - August 2020',
@@ -357,21 +324,11 @@ export const siteContent = {
           'Built skills in communication, writing, and presentations.',
           'Worked with a team of about 20 peers under supervisor guidance.',
         ],
-        highlights: ['Professional Development', 'Writing', 'Teamwork'],
       },
     ],
   },
   contact: {
-    kicker: '',
     title: "Let’s connect.",
-    description:
-      "Focused on real systems, " + 'real problems, ' + "and work that has impact.",
-    links: [
-      { label: 'Resume', value: 'Resume' },
-      { label: 'Linkden', value: '@handle' },
-      { label: 'GitHub', value: 'Based in New York' },
-    ],
-    panelKicker: '',
     panelTitle: 'Send me a Message',
     panelText:
       "I’m actively looking for opportunities in the tech and engineering industry." +

@@ -1,6 +1,38 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { Home, Experience, Contact, Portfolio, Navbar } from './components'
+import galaxyAscii from './assets/space-ASCII/milky-way-ascii.txt?raw'
+
+const matrixCharacters = '01AZKXRTSVY23456789'
+
+function SectionSky({ hackerMode, seed }) {
+  if (hackerMode) {
+    return (
+      <div className="section-matrix-sky" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, index) => {
+          const column = index + seed
+          const length = 8 + (column * 7) % 17
+          const duration = 9 + (column * 13) % 12
+          const stream = Array.from({ length }, (_, row) =>
+            matrixCharacters[(column * 11 + row * 7 + row * row) % matrixCharacters.length]
+          ).join('\n')
+          return (
+            <span key={index} className="section-matrix-stream" style={{
+              '--column-x': `${(index + 0.5) / 30 * 100}%`,
+              '--stream-duration': `${duration}s`,
+              '--stream-delay': `-${(column * 1.71) % duration}s`,
+              '--stream-opacity': 0.23 + (column % 5) * 0.08,
+            }}>
+              {stream}
+            </span>
+          )
+        })}
+      </div>
+    )
+  }
+
+  return <pre className="section-ascii-sky" aria-hidden="true">{galaxyAscii}</pre>
+}
 
 const randomBetween = (min, max) => Math.random() * (max - min) + min
 
@@ -41,6 +73,7 @@ const createMeteor = ({ side, burst = false, delay = 0, top }) => {
 function App() {
   const currentYear = new Date().getFullYear()
   const scrollThumbHeight = 96
+  const [hackerMode, setHackerMode] = useState(false)
   const [staticStars] = useState(() => createStaticStars(110))
   const [twinklingStars] = useState(() => createTwinklingStars(88))
   const [shootingStars, setShootingStars] = useState([])
@@ -48,33 +81,9 @@ function App() {
   const [isDraggingScroll, setIsDraggingScroll] = useState(false)
   const activeDirectionRef = useRef(null)
   const activeMeteorCountRef = useRef(0)
-  const meteorTimerRef = useRef(null)
   const scrollRailRef = useRef(null)
   const scrollDragOffsetRef = useRef(scrollThumbHeight / 2)
   const previousScrollBehaviorRef = useRef('')
-
-  const removeMeteor = (meteorId) => {
-    setShootingStars((current) =>
-      current.filter((meteor) => meteor.id !== meteorId)
-    )
-    activeMeteorCountRef.current = Math.max(0, activeMeteorCountRef.current - 1)
-    if (activeMeteorCountRef.current === 0) {
-      activeDirectionRef.current = null
-    }
-  }
-
-  const addMeteor = (meteor) => {
-    setShootingStars((current) => [...current, meteor])
-    activeDirectionRef.current = meteor.side
-    activeMeteorCountRef.current += 1
-
-    const totalLifetime =
-      (Number.parseFloat(meteor.delay) + Number.parseFloat(meteor.duration)) * 1000 + 120
-
-    window.setTimeout(() => {
-      removeMeteor(meteor.id)
-    }, totalLifetime)
-  }
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -97,14 +106,38 @@ function App() {
   }, [])
 
   useEffect(() => {
-    let cancelled = false
+    let nextMeteorTimer
+    const removalTimers = new Set()
+
+    const removeMeteor = (meteorId) => {
+      setShootingStars((current) =>
+        current.filter((meteor) => meteor.id !== meteorId)
+      )
+      activeMeteorCountRef.current = Math.max(0, activeMeteorCountRef.current - 1)
+      if (activeMeteorCountRef.current === 0) {
+        activeDirectionRef.current = null
+      }
+    }
+
+    const addMeteor = (meteor) => {
+      setShootingStars((current) => [...current, meteor])
+      activeDirectionRef.current = meteor.side
+      activeMeteorCountRef.current += 1
+
+      const totalLifetime =
+        (Number.parseFloat(meteor.delay) + Number.parseFloat(meteor.duration)) * 1000 + 120
+
+      const timer = window.setTimeout(() => {
+        removalTimers.delete(timer)
+        removeMeteor(meteor.id)
+      }, totalLifetime)
+      removalTimers.add(timer)
+    }
 
     const scheduleMeteor = () => {
       const frequency = randomBetween(4200, 9800)
 
-      meteorTimerRef.current = window.setTimeout(() => {
-        if (cancelled) return
-
+      nextMeteorTimer = window.setTimeout(() => {
         const side =
           activeDirectionRef.current ?? (Math.random() > 0.5 ? 'left' : 'right')
         addMeteor(createMeteor({ side }))
@@ -119,7 +152,7 @@ function App() {
         activeDirectionRef.current ?? (Math.random() > 0.5 ? 'left' : 'right')
       const meteorCount = randomInt(6, 9)
 
-      Array.from({ length: meteorCount }).forEach((_, index) => {
+      for (let index = 0; index < meteorCount; index += 1) {
         addMeteor(
           createMeteor({
             side,
@@ -127,15 +160,13 @@ function App() {
             delay: index * randomBetween(0.12, 0.26),
           })
         )
-      })
+      }
     }
 
     window.addEventListener('meteor-burst', handleStarBurst)
     return () => {
-      cancelled = true
-      if (meteorTimerRef.current) {
-        window.clearTimeout(meteorTimerRef.current)
-      }
+      window.clearTimeout(nextMeteorTimer)
+      removalTimers.forEach((timer) => window.clearTimeout(timer))
       window.removeEventListener('meteor-burst', handleStarBurst)
     }
   }, [])
@@ -327,17 +358,7 @@ function App() {
           <Navbar />
         </div>
 
-        <Home />
-      </section>
-
-      <section
-        id="portfolio"
-        className="page-section page-section-portfolio"
-        style={{
-          minHeight: '100vh',
-        }}
-      >
-        <Portfolio />
+        <Home hackerMode={hackerMode} onToggleHackerMode={() => setHackerMode((enabled) => !enabled)} />
       </section>
 
       <section
@@ -347,24 +368,32 @@ function App() {
           minHeight: '100vh',
         }}
       >
+        <SectionSky hackerMode={hackerMode} seed={7} />
         <Experience />
       </section>
 
       <section
-        id="contact"
-        className="page-section page-section-contact"
+        id="portfolio"
+        className="page-section page-section-portfolio"
         style={{
           minHeight: '100vh',
         }}
       >
-        <Contact />
+        <SectionSky hackerMode={hackerMode} seed={19} />
+        <Portfolio />
       </section>
 
-      <footer className="site-footer">
-        <p className="site-footer-text">
-          &copy; {currentYear} Hashebul Joy. All rights reserved. No reproduction, reuse, or redistribution without written permission.
-        </p>
-      </footer>
+      <section
+        className="page-section page-section-contact"
+      >
+        <SectionSky hackerMode={hackerMode} seed={31} />
+        <Contact />
+        <footer className="site-footer">
+          <p className="site-footer-text">
+            &copy; {currentYear} Hashebul Joy. All rights reserved. No reproduction, reuse, or redistribution without written permission.
+          </p>
+        </footer>
+      </section>
     </main>
   )
 }

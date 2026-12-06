@@ -1,54 +1,75 @@
-import { useEffect, useRef, useState } from 'react'
-import githubLogo from '../assets/contact/Github.png'
-import linkedinLogo from '../assets/contact/Linkden.png'
-import resumeLogo from '../assets/contact/Resume.png'
+import { useLayoutEffect, useRef, useState } from 'react'
 import resumeFile from '../assets/contact/Resume.pdf'
 import { siteContent } from '../content/siteContent'
+import { TerminalHeading } from './TerminalHeading'
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+const emptyMessage = { name: '', email: '', message: '' }
+
+const steps = [
+  { key: 'name', prompt: 'What is your name?', type: 'text' },
+  { key: 'email', prompt: 'What is your email?', type: 'email' },
+  { key: 'message', prompt: 'What would you like to send?' },
+]
+
+const contactLinks = [
+  { label: 'Résumé', name: 'resume', detail: 'PDF', href: resumeFile },
+  { label: 'LinkedIn', name: 'linkedin', detail: 'hashebuljoy', href: 'https://www.linkedin.com/in/hashebuljoy/' },
+  { label: 'GitHub', name: 'github', detail: 'lerple', href: 'https://github.com/lerple' },
+]
 
 const Contact = () => {
   const { contact } = siteContent
-  const [isComposerOpen, setIsComposerOpen] = useState(false)
+  const [step, setStep] = useState(0)
+  const field = steps[step]
+  const fieldRef = useRef(null)
+  const focusNextRef = useRef(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const successTimerRef = useRef(0)
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    message: '',
-  })
-
-  const contactMeta = {
-    Resume: {
-      icon: resumeLogo,
-      href: resumeFile,
-      external: true,
-    },
-    Linkden: {
-      icon: linkedinLogo,
-      href: 'https://www.linkedin.com/in/hashebuljoy/',
-      external: true,
-    },
-    GitHub: {
-      icon: githubLogo,
-      href: 'https://github.com/lerple',
-      external: true,
-    },
-  }
+  const [formState, setFormState] = useState(emptyMessage)
 
   const updateField = (field) => (event) => {
+    setSubmitError('')
     setFormState((current) => ({
       ...current,
       [field]: event.target.value,
     }))
   }
 
+  useLayoutEffect(() => {
+    if (focusNextRef.current) {
+      fieldRef.current?.focus()
+      focusNextRef.current = false
+    }
+  }, [step])
+
+  const goToStep = (next) => {
+    focusNextRef.current = true
+    setSubmitError('')
+    setStep(next)
+  }
+
   const handleSubmit = async (event) => {
     event.preventDefault()
+    if (isSubmitting) return
+    setIsSubmitted(false)
+    if (!formState[field.key].trim()) {
+      setSubmitError('Please enter a response to continue.')
+      fieldRef.current?.focus()
+      return
+    }
+    if (field.key === 'email' && fieldRef.current?.validity.typeMismatch) {
+      setSubmitError('Please enter a valid email address.')
+      fieldRef.current?.focus()
+      return
+    }
+    if (step < steps.length - 1) {
+      goToStep(step + 1)
+      return
+    }
 
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
       setSubmitError(
@@ -58,7 +79,6 @@ const Contact = () => {
     }
 
     setIsSubmitting(true)
-    setIsSubmitted(false)
     setSubmitError('')
 
     try {
@@ -87,142 +107,99 @@ const Contact = () => {
         throw new Error(errorText || 'EmailJS request failed.')
       }
 
-      setIsSubmitting(false)
       setIsSubmitted(true)
-      setFormState({
-        name: '',
-        email: '',
-        message: '',
-      })
-
-      successTimerRef.current = window.setTimeout(() => {
-        setIsSubmitted(false)
-      }, 2600)
+      setFormState(emptyMessage)
+      goToStep(0)
     } catch (error) {
-      setIsSubmitting(false)
       setSubmitError('The message could not be sent right now. Please try again in a moment.')
       console.error(error)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
-  useEffect(() => {
-    return () => {
-      if (successTimerRef.current) {
-        window.clearTimeout(successTimerRef.current)
-      }
-    }
-  }, [])
-
   return (
-    <section className="contact-section">
+    <section id="contact" className="contact-section">
       <div className="contact-shell">
         <div className="contact-copy">
-          <p className="contact-kicker">{contact.kicker}</p>
-          <h2 className="contact-title">{contact.title}</h2>
-          <p className="contact-description">{contact.description}</p>
+          <TerminalHeading className="contact-title" text={contact.title} />
 
-          <div className="contact-list">
-            {contact.links.map((item, index) => (
-              <div
-                key={`contact-link-${index}-${item.label || 'empty'}`}
-                className="contact-item"
-                style={{ animationDelay: `${index * 110}ms` }}
-              >
-                <div className="contact-item-main">
-                  <img
-                    src={contactMeta[item.label]?.icon}
-                    alt={`${item.label} logo`}
-                    className="contact-icon"
-                  />
-                  <div className="contact-item-copy">
-                    <span className="contact-label">{item.label}</span>
-                  </div>
-                </div>
-
-                <a
-                  className="contact-link-button"
-                  href={contactMeta[item.label]?.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open
-                </a>
-              </div>
-            ))}
+          <div className="contact-terminal contact-directory">
+            <div className="contact-terminal-bar" aria-hidden="true">
+              <span className="home-terminal-lights"><i /><i /><i /></span>
+              <span>links — ~/portfolio</span>
+              <span />
+            </div>
+            <ul className="contact-directory-list" aria-label="Professional links">
+              {contactLinks.map((link) => (
+                <li key={link.name}>
+                  <a className="contact-directory-link" href={link.href} target="_blank" rel="noreferrer"
+                    aria-label={`${link.label} (opens in a new tab)`}>
+                    <span className="contact-directory-branch" aria-hidden="true">
+                      |--
+                    </span>
+                    <span>{link.name}</span>
+                    <span className="contact-directory-detail" aria-hidden="true">[{link.detail}]</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="contact-panel">
-          <p className="contact-panel-kicker">{contact.panelKicker}</p>
-          <h3 className="contact-panel-title">{contact.panelTitle}</h3>
-          <p className="contact-panel-text">{contact.panelText}</p>
-
-          <div
-            className="contact-composer is-open"
-          >
-            <div className="contact-composer-inner">
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <label className="contact-field">
-                  <span className="contact-field-label">Name</span>
-                  <input
-                    type="text"
-                    value={formState.name}
-                    onChange={updateField('name')}
-                    className="contact-input"
-                    placeholder="Your name"
-                    required
-                  />
-                </label>
-
-                <label className="contact-field">
-                  <span className="contact-field-label">Email</span>
-                  <input
-                    type="email"
-                    value={formState.email}
-                    onChange={updateField('email')}
-                    className="contact-input"
-                    placeholder="you@example.com"
-                    required
-                  />
-                </label>
-
-                <label className="contact-field">
-                  <span className="contact-field-label">Message</span>
-                  <textarea
-                    value={formState.message}
-                    onChange={updateField('message')}
-                    className="contact-textarea"
-                    placeholder="Tell me a little about the opportunity or project."
-                    rows="5"
-                    required
-                  />
-                </label>
-
-                <div className="contact-form-actions">
-                  <button
-                    type="submit"
-                    className="contact-primary-button"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Sending...' : 'Submit'}
-                  </button>
-                </div>
-
-                {submitError ? (
-                  <p className="contact-form-error">{submitError}</p>
-                ) : null}
-              </form>
-            </div>
+        <div className="contact-panel contact-terminal">
+          <div className="contact-terminal-bar" aria-hidden="true">
+            <span className="home-terminal-lights"><i /><i /><i /></span>
+            <span>contact — ~/portfolio</span>
+            <span>{step + 1}/{steps.length}</span>
           </div>
-
-          <div className={`contact-complete ${isSubmitted ? 'is-visible' : ''}`}>
-            <div className="contact-complete-badge">
-              <span className="contact-complete-check" />
+          <div className="contact-terminal-body">
+            <div className="contact-terminal-intro">
+              <h3 className="contact-panel-title">{contact.panelTitle}</h3>
+              <p className="contact-panel-text">{contact.panelText}</p>
             </div>
-            <p className="contact-complete-title">Message Sent</p>
-            <p className="contact-complete-text">
-              Thanks for reaching out. Your message was sent successfully.
-            </p>
+            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              {step > 0 && (
+                <dl className="contact-terminal-transcript">
+                  {steps.slice(0, step).map(({ key }) => (
+                    <div key={key}>
+                      <dt>{key}</dt>
+                      <dd>{formState[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <label className="contact-field" key={field.key}>
+                <span className="contact-field-label">{field.prompt}</span>
+                <span className="contact-terminal-entry">
+                  <span className="contact-terminal-chevron" aria-hidden="true">{'>'}</span>
+                  <span className="contact-terminal-editor">
+                    {field.key === 'message' ? (
+                      <textarea ref={fieldRef} value={formState.message} onChange={updateField('message')}
+                        className="contact-textarea" rows={3} placeholder=" " required disabled={isSubmitting}
+                        aria-describedby={submitError ? 'contact-terminal-warning' : undefined} />
+                    ) : (
+                      <input ref={fieldRef} type={field.type} autoComplete={field.key}
+                        value={formState[field.key]} onChange={updateField(field.key)}
+                        className="contact-input" placeholder=" " required
+                        aria-describedby={submitError ? 'contact-terminal-warning' : undefined} />
+                    )}
+                  </span>
+                </span>
+              </label>
+              {submitError && <p id="contact-terminal-warning" className="contact-form-error" role="alert">{submitError}</p>}
+              <div className="contact-form-actions">
+                {step > 0 && (
+                  <button type="button" className="contact-secondary-button" onClick={() => goToStep(step - 1)} disabled={isSubmitting}>
+                    Back
+                  </button>
+                )}
+                <button type="submit" className="contact-primary-button" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending…' : step === steps.length - 1 ? 'Send message' : 'Enter'}
+                </button>
+              </div>
+              {isSubmitted && <p className="contact-terminal-success" role="status">Message sent.</p>}
+            </form>
           </div>
         </div>
       </div>
