@@ -1,3 +1,68 @@
+.hacker-mode {
+  --mono: 'Lucida Console', Monaco, 'Courier New', monospace;
+  --matrix-heading: #adff8c;
+  --matrix-copy: #abdfb3;
+  --matrix-accent: #68f384;
+  --matrix-muted: #83b98c;
+  font-family: var(--mono);
+  color: var(--matrix-copy);
+}
+
+.hacker-mode :is(h1, h2, h3) {
+  color: var(--matrix-heading);
+}
+
+.hacker-mode :is(
+  .home-blurb-text, .portfolio-card-description, .portfolio-bullet-list,
+  .experience-text, .experience-bullet-list, .contact-panel-text,
+  .contact-terminal-transcript, .contact-input, .contact-textarea
+) {
+  color: var(--matrix-copy);
+}
+
+.hacker-mode :is(
+  .section-prompt, .home-subtitle, .home-blurb-label, .home-terminal-command,
+  .home-terminal-bar, .contact-terminal-bar, .contact-field-label,
+  .contact-terminal-chevron, .contact-terminal-success, .contact-directory-branch,
+  .contact-form-error, .hacker-mode-label
+) {
+  color: var(--matrix-accent);
+}
+
+.hacker-mode :is(
+  .experience-company, .experience-period, .experience-period-dates,
+  .experience-logo-placeholder, .portfolio-media-label, .portfolio-media-type,
+  .contact-directory-detail, .site-footer-text
+) {
+  color: var(--matrix-muted);
+}
+
+.hacker-mode :is(.site-nav-link, .portfolio-button, .contact-directory-link),
+.hacker-mode .contact-terminal :is(.contact-primary-button, .contact-secondary-button) {
+  color: var(--matrix-copy);
+}
+
+.hacker-mode .site-nav-link.is-active,
+.hacker-mode :is(.site-nav-link, .portfolio-button, .contact-directory-link):is(:hover, :focus-visible),
+.hacker-mode .contact-terminal :is(.contact-primary-button, .contact-secondary-button):is(:hover, :focus-visible) {
+  color: var(--matrix-heading);
+}
+
+#home [data-glitch-text]:not(.hacker-mode-label) {
+  position: relative;
+}
+
+#home [data-glitch-text]::after {
+  content: attr(data-glitch-text) / '';
+  position: absolute;
+  inset: 0;
+  color: #b9ff91;
+  background: rgba(3, 13, 6, 0.78);
+  text-shadow: 3px 1px #177d38, -2px 0 #53e6bd;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .fade {
   position: absolute;
   left: 0;
@@ -1105,6 +1170,7 @@ main {
 
 .home-blurb-text {
   margin: 0;
+  white-space: pre-line;
   color: rgba(242, 246, 255, 0.9);
   font-size: clamp(0.98rem, 1.15vw, 1.18rem);
   font-weight: 400;
@@ -1700,7 +1766,7 @@ main {
     left: 22px;
     right: auto;
     top: 39%;
-    width: min(54vw, 300px);
+    width: min(52vw, 270px);
   }
 
 }
@@ -1804,7 +1870,7 @@ main {
 
   .home-blurb-group {
     right: clamp(24px, 5vw, 88px);
-    width: min(36vw, 460px);
+    width: min(32vw, 360px);
   }
 }
 
@@ -2063,7 +2129,7 @@ main {
 
   .home-blurb-group {
     top: 39%;
-    width: min(80vw, 330px);
+    width: min(76vw, 280px);
   }
 
   .home-blurb-text {

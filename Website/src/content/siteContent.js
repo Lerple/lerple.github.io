@@ -13,9 +13,8 @@ export const siteContent = {
   home: {
     name: 'Hashebul Joy',
     title: 'SOFTWARE ENGINEER',
-    blurbLabel: 'Looking to hire?',
-    blurbText:
-      'Using my Bachelors in Computer Science and my experience ranging from embedded systems to software development, I aspire to be change the world needs.',
+    blurbLabel: 'What drives me?',
+    blurbText: '“Some people chase the future. I prefer building it.”\n— Tony Stark',
   },
   portfolio: {
     title: 'Projects',

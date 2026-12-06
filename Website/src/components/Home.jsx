@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
-import { memo, useCallback, useEffect, useMemo, useState, useRef } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState, useRef } from 'react'
 import { CanvasTexture, Color, LinearFilter, Vector2, Vector3, Vector4 } from 'three'
 import astronautImage from '../assets/space/Astro.png'
 import milkyWayImage from '../assets/space/Background.jpeg'
@@ -571,7 +571,61 @@ export default function Home({ hackerMode, onToggleHackerMode }) {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768)
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const previousHackerMode = useRef(hackerMode)
   const frameRef = useRef(0)
+
+  useLayoutEffect(() => {
+    const wasHackerMode = previousHackerMode.current
+    previousHackerMode.current = hackerMode
+    if (wasHackerMode === hackerMode || reducedMotion) return
+
+    const labels = document.querySelectorAll(
+      '#home :is(.home-terminal-bar, .home-terminal-command, .home-name, .home-subtitle, .home-blurb-label, .home-blurb-text, .site-nav-link, .hacker-mode-label)',
+    )
+    const previousFont = wasHackerMode
+      ? '"Lucida Console", Monaco, "Courier New", monospace'
+      : 'ui-monospace, Consolas, monospace'
+    const glitchLabels = Array.from(labels, (label, index) => {
+      const { color, fontFamily } = window.getComputedStyle(label)
+      const input = label.querySelector('.terminal-typing-visible') ?? label
+      const text = input.textContent.trim()
+      const animation = label.animate([
+        { fontFamily: previousFont, color, transform: 'none', offset: 0 },
+        { color: '#f1ffe9', transform: 'translate(-8px, 2px) skewX(-12deg)', textShadow: '6px 0 #08ff65, -4px 0 #4acccc', offset: 0.15 },
+        { fontFamily: previousFont, color: '#29ff65', transform: 'translate(7px, -3px) skewX(9deg)', clipPath: 'inset(12% 0 24% 0)', offset: 0.32 },
+        { fontFamily, color: '#deffb6', transform: 'translate(-5px, 2px) skewX(-7deg)', textShadow: '-5px 0 #02cc4d, 3px 0 #65f7ce', clipPath: 'inset(0)', offset: 0.49 },
+        { fontFamily, color: '#69fa75', transform: 'translate(4px, -1px)', textShadow: '3px 0 #218b42', offset: 0.65 },
+        { fontFamily, color, transform: 'none', offset: 1 },
+      ], { duration: 640, delay: (index % 3) * 28, easing: 'steps(2, end)', fill: 'backwards' })
+      return { label, text, animation }
+    })
+    let tick = 0
+    const scramble = () => {
+      for (const { label, text } of glitchLabels) {
+        label.dataset.glitchText = text.replace(/[a-z0-9]/gi, (character, index) =>
+          (index + tick) % 7 < 5 - tick
+            ? matrixGlyphs[(index * 11 + tick * 7) % matrixGlyphs.length]
+            : character,
+        )
+      }
+      tick += 1
+    }
+    const clearScramble = () => {
+      glitchLabels.forEach(({ label }) => { delete label.dataset.glitchText })
+    }
+    scramble()
+    const timer = window.setInterval(scramble, 76)
+    const end = window.setTimeout(() => {
+      window.clearInterval(timer)
+      clearScramble()
+    }, 390)
+    return () => {
+      window.clearInterval(timer)
+      window.clearTimeout(end)
+      clearScramble()
+      glitchLabels.forEach(({ animation }) => animation.cancel())
+    }
+  }, [hackerMode, reducedMotion])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

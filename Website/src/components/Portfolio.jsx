@@ -49,7 +49,7 @@ function ProjectCard({ project, index, isExtra = false, cardRef }) {
   )
 }
 
-export default function Portfolio() {
+export default function Portfolio({ hackerMode }) {
   const { portfolio } = siteContent
   const { isExpanded, toggle, lastPreviewRef, firstExtraRef } = useExpandableSection()
   const previewProjects = portfolio.projects.slice(0, previewCardCount)
@@ -59,7 +59,7 @@ export default function Portfolio() {
     <section className="portfolio-section">
       <div className="portfolio-shell">
         <div className="portfolio-copy">
-          <TerminalHeading className="portfolio-title" text={portfolio.title} />
+          <TerminalHeading className="portfolio-title" text={portfolio.title} glitchEnabled={hackerMode} />
         </div>
 
         <div className="portfolio-grid">

@@ -50,7 +50,7 @@ function ExperienceCard({ item, index, isExtra = false, cardRef }) {
   )
 }
 
-export default function Experience() {
+export default function Experience({ hackerMode }) {
   const { experience } = siteContent
   const { isExpanded, toggle, lastPreviewRef, firstExtraRef } = useExpandableSection()
   const previewExperience = experience.items.slice(0, previewCardCount)
@@ -60,7 +60,7 @@ export default function Experience() {
     <section className="experience-section">
       <div className="experience-shell">
         <div className="experience-copy">
-          <TerminalHeading className="experience-title" text={experience.title} />
+          <TerminalHeading className="experience-title" text={experience.title} glitchEnabled={hackerMode} />
         </div>
 
         <div className="experience-timeline">

@@ -20,7 +20,7 @@ const contactLinks = [
   { label: 'GitHub', name: 'github', detail: 'lerple', href: 'https://github.com/lerple' },
 ]
 
-const Contact = () => {
+const Contact = ({ hackerMode }) => {
   const { contact } = siteContent
   const [step, setStep] = useState(0)
   const field = steps[step]
@@ -122,7 +122,7 @@ const Contact = () => {
     <section id="contact" className="contact-section">
       <div className="contact-shell">
         <div className="contact-copy">
-          <TerminalHeading className="contact-title" text={contact.title} />
+          <TerminalHeading className="contact-title" text={contact.title} glitchEnabled={hackerMode} />
 
           <div className="contact-terminal contact-directory">
             <div className="contact-terminal-bar" aria-hidden="true">

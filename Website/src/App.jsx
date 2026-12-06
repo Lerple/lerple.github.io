@@ -267,7 +267,7 @@ function App() {
   }
 
   return (
-    <main>
+    <main className={hackerMode ? 'hacker-mode' : undefined}>
       <div
         className={`left-scroll-ui ${isDraggingScroll ? 'is-active' : ''}`}
       >
@@ -369,7 +369,7 @@ function App() {
         }}
       >
         <SectionSky hackerMode={hackerMode} seed={7} />
-        <Experience />
+        <Experience hackerMode={hackerMode} />
       </section>
 
       <section
@@ -380,14 +380,14 @@ function App() {
         }}
       >
         <SectionSky hackerMode={hackerMode} seed={19} />
-        <Portfolio />
+        <Portfolio hackerMode={hackerMode} />
       </section>
 
       <section
         className="page-section page-section-contact"
       >
         <SectionSky hackerMode={hackerMode} seed={31} />
-        <Contact />
+        <Contact hackerMode={hackerMode} />
         <footer className="site-footer">
           <p className="site-footer-text">
             &copy; {currentYear} Hashebul Joy. All rights reserved. No reproduction, reuse, or redistribution without written permission.
