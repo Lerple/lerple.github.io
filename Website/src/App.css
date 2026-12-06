@@ -24,7 +24,7 @@
   .section-prompt, .home-subtitle, .home-blurb-label, .home-terminal-command,
   .home-terminal-bar, .contact-terminal-bar, .contact-field-label,
   .contact-terminal-chevron, .contact-terminal-success, .contact-directory-branch,
-  .contact-form-error, .hacker-mode-label
+  .contact-form-error
 ) {
   color: var(--matrix-accent);
 }
@@ -1081,6 +1081,7 @@ main {
 }
 
 .hacker-mode-label {
+  color: #ff6262;
   position: absolute;
   top: 50%;
   left: 9px;
@@ -1089,6 +1090,10 @@ main {
   white-space: nowrap;
   font: 0.75rem/1 var(--mono);
   transition: opacity 140ms ease;
+}
+
+.hacker-mode-toggle[aria-pressed='true'] .hacker-mode-label {
+  color: #6caaff;
 }
 
 .hacker-mode-toggle:hover,

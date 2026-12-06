@@ -742,12 +742,14 @@ export default function Home({ hackerMode, onToggleHackerMode }) {
         <button
           type="button"
           className="hacker-mode-toggle"
-          aria-label="Hacker mode"
+          aria-label={hackerMode ? 'Blue Pill?' : 'Red Pill?'}
           aria-pressed={hackerMode}
           onClick={toggleHackerMode}
           onPointerUp={(event) => event.stopPropagation()}
         >
-          <span className="hacker-mode-label" aria-hidden="true">Hacker mode</span>
+          <span className="hacker-mode-label" aria-hidden="true">
+            {hackerMode ? 'Blue Pill?' : 'Red Pill?'}
+          </span>
           <img className="hacker-mode-icon" src={hackerIcon} alt="" />
         </button>
 
